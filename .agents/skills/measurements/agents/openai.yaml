@@ -1,0 +1,4 @@
+interface:
+  display_name: "Measurements"
+  short_description: "Validate benchmarks and evaluation results"
+  default_prompt: "Use $measurements to assess this benchmark or evaluation and report what the results support."
