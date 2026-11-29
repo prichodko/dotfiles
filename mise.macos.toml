@@ -30,6 +30,7 @@ _.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
 "brew-cask:slack" = { adopt = true }
 "brew-cask:t3-code@nightly" = { adopt = true }
 "brew-cask:tailscale-app" = { adopt = true }
+"brew-cask:thebrowsercompany-dia" = { adopt = true }
 "brew-cask:visual-studio-code" = { adopt = true }
 "brew-cask:zed" = { adopt = true }
 "brew-cask:zoom" = { adopt = true }
