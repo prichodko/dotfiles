@@ -21,6 +21,7 @@ go = "latest"
 hk = "2"
 "aqua:jqlang/jq" = "latest"
 node = "latest"
+"npm:@opencode/cli" = "latest"
 "aqua:oxipng/oxipng" = "latest"
 "github:theseus-rs/postgresql-binaries" = "18"
 "npm:@earendil-works/pi-coding-agent" = { version = "latest", npm_args = "--ignore-scripts" }

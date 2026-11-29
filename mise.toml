@@ -126,6 +126,18 @@ codex app-server daemon version | jq -e '.status != "running" or .cliVersion == 
 '''
 hint = "Restart the Codex app, or reconnect the VM in it, to load the upgraded CLI."
 
+[doctor.checks.opencode-versions]
+description = "OpenCode desktop and CLI are on the same minor version"
+os = "macos"
+run = '''
+plist=/Applications/OpenCode.app/Contents/Info.plist
+[ -f "$plist" ] || exit 0
+desktop="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$plist")"
+cli="$(opencode --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)"
+[ -n "$cli" ] && [ "${cli%.*}" = "${desktop%.*}" ]
+'''
+hint = "Compare `opencode --version` with OpenCode.app. CLI behind: `mise -C ~ upgrade npm:@opencode/cli`. Desktop behind: update it from the app or `brew upgrade --cask --greedy opencode-desktop`."
+
 [tasks."dotfiles:apply"]
 description = "Apply this checkout to the machine without pulling"
 run = "mise bootstrap --locked --skip repos --yes"
