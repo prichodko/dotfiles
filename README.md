@@ -2,7 +2,7 @@
 
 Config, tools, and apps for my Mac and agent VMs, applied by [mise](https://mise.jdx.dev). No custom runtime: everything is mise config plus one shell task.
 
-Requires mise `2026.10.17`+.
+Requires mise `2026.11.14`+.
 
 ## Layout
 
