@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+codex_home="$HOME/.codex-personal"
+app_data="$HOME/Library/Application Support/ChatGPT-Personal"
+shared_keybindings="$HOME/.codex/keybindings.json"
+
+/bin/mkdir -p "$codex_home" "$app_data"
+if [ -e "$shared_keybindings" ]; then
+  /bin/ln -sfn "$shared_keybindings" "$codex_home/keybindings.json"
+fi
+
+exec /usr/bin/open -n \
+  --env "CODEX_HOME=$codex_home" \
+  --env "CODEX_ELECTRON_USER_DATA_PATH=$app_data" \
+  --env "CODEX_BROWSER_USE_NODE_PATH=" \
+  /Applications/ChatGPT.app \
+  --args --user-data-dir="$app_data"

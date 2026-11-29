@@ -74,6 +74,8 @@ three_finger_drag = false
 login_shell = "/bin/zsh"
 
 [dotfiles]
+"~/.local/bin/codex-personal" = { source = "~/.dotfiles/user/macos/.local/bin/codex-personal" }
+"~/.config/raycast/scripts" = { source = "~/.dotfiles/user/macos/.config/raycast/scripts" }
 "~/.config/ghostty/config" = { source = "~/.dotfiles/user/macos/.config/ghostty/config" }
 "~/.config/git/platform.conf" = { source = "~/.dotfiles/user/macos/.config/git/platform.conf" }
 "~/.config/shell/platform.sh" = { source = "~/.dotfiles/user/macos/.config/shell/macos.sh" }
