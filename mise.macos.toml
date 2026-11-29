@@ -38,7 +38,7 @@ _.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
 
 [bootstrap.macos.dock]
 autohide = true
-tilesize = 57
+tilesize = 50
 largesize = 16
 magnification = false
 show_recents = false
