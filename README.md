@@ -23,8 +23,9 @@ mise picks the overlay for the current OS automatically; there are no profiles o
 
 ```sh
 # edit files in ~/.dotfiles, then:
-mise run dotfiles:apply   # apply this checkout (mise bootstrap, no git pull)
 mise run dotfiles:check   # validate before committing
+mise dot diff             # inspect changes to managed files
+mise run dotfiles:apply   # apply this checkout (mise bootstrap, no git pull)
 git commit && git push    # pre-push hook runs dotfiles:check again
 
 # on another machine:
@@ -36,8 +37,8 @@ mise doctor project       # machine health
 |---|---|
 | `dotfiles:apply` | `mise bootstrap --locked --skip repos --yes` |
 | `dotfiles:pull` | `mise bootstrap --locked --yes`; bootstrap fast-forwards `~/.dotfiles` and refuses if it has local changes |
-| `dotfiles:check` | shell syntax, `mise tasks validate`, locked install dry-run, `mise dot status --missing` (shows `mise dot diff` on drift), hk config, shell startup test, gitleaks |
-| `mise doctor project` | Homebrew Git 2.54+, bootstrap complete, 1Password signing (macOS), gh/entire/codex/claude sign-in, Codex app-server version |
+| `dotfiles:check` | Shell syntax, `mise tasks validate`, locked install dry-run, hk config, shell startup tests, Gitleaks scans of the working tree and index |
+| `mise doctor project` | Bootstrap status including managed file drift, Homebrew Git 2.54+, signing, CLI sign-ins, Codex app-server version |
 | `mise dot diff` | what apply would change in `~` |
 
 Bootstrap order: packages → repos → dotfiles → macOS defaults → login shell → tools. Failed applies are safe to repeat.
@@ -94,4 +95,6 @@ Homebrew Git 2.54+ runs config-based global hooks from `~/.config/git/hk.conf` (
 
 ## Agents
 
-`.agents/AGENTS.md` is linked to `~/AGENTS.md`, Claude, and OpenCode; Codex gets `user/common/.codex/AGENTS.md`. `.agents/skills/` is the canonical skill source; Claude gets per-skill links from `.claude/skills/`.
+`.agents/AGENTS.md` is linked to `~/AGENTS.md`, Claude, and OpenCode. Codex gets `user/common/.codex/AGENTS.md`.
+
+Add shared skills to `.agents/skills/`. Mise links their files directly into `~/.claude/skills/` and leaves Claude's own skills in place. The single directory link at `.claude/skills` in this checkout keeps older installations working until their next apply.

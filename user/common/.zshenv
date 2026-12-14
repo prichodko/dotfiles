@@ -5,11 +5,9 @@ path=(
   $path
 )
 
-
-
-# Agent shells (Claude Code sets CLAUDECODE=1, Codex CODEX_THREAD_ID): make zsh
-# accept the bash idioms models write. Interactive shells are untouched.
-if [[ ! -o interactive && ( -n $CLAUDECODE || -n $CODEX_THREAD_ID ) ]]; then
+# Accept Bash idioms in agent commands (zsh -c). Scripts inherit the agent's
+# environment too, but should keep native zsh parsing.
+if [[ ! -o interactive && -n ${ZSH_EXECUTION_STRING:-} && -n ${CLAUDECODE:-}${CODEX_THREAD_ID:-} ]]; then
   setopt sh_word_split          # t="a b"; set -- $t  →  two args, as in bash
   setopt no_nomatch             # an unmatched glob passes through: *.ts, url?x=1
   setopt no_bad_pattern         # so does a malformed one: .sha[0:9

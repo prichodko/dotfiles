@@ -22,24 +22,22 @@ machine_prompt_path() {
 }
 
 machine_prompt_branch() {
-  local branch changes
-  branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) ||
+  local report branch
+  report=$(git --no-optional-locks status --porcelain=v2 --branch \
+    --no-ahead-behind --untracked-files=normal 2>/dev/null) || return 0
+  branch=${report#*'# branch.head '}
+  branch=${branch%%$'\n'*}
+  if [[ "$branch" == '(detached)' ]]; then
     branch=$(git rev-parse --short HEAD 2>/dev/null) || return 0
-  # Include staged, unstaged and untracked files without updating the index.
-  changes=$(git --no-optional-locks status --porcelain --untracked-files=normal 2>/dev/null)
-  [[ -z "$changes" ]] || branch+='*'
+  fi
+  # Porcelain v2 prefixes every header with #. Any other line is a file.
+  [[ "$report" == *$'\n'[^#]* ]] && branch+='*'
   printf ' %s' "$branch"
 }
 
-machine_prepend_path() {
-  case ":$PATH:" in
-    *":$1:"*) ;;
-    *) export PATH="$1:$PATH" ;;
-  esac
-}
-
-machine_prepend_path "$HOME/.local/bin"
-unset -f machine_prepend_path
+if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
 
 export FZF_DEFAULT_OPTS='
   --height=40% --layout=reverse --border=rounded

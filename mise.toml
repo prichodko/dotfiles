@@ -57,7 +57,7 @@ exclude = [
 "~/AGENTS.md" = { source = "~/.dotfiles/.agents/AGENTS.md" }
 "~/.agents/skills" = { source = "~/.dotfiles/.agents/skills" }
 "~/.claude/CLAUDE.md" = { source = "~/.dotfiles/.agents/AGENTS.md" }
-"~/.claude/skills" = { source = "~/.dotfiles/.claude/skills", mode = "symlink-each" }
+"~/.claude/skills" = { source = "~/.dotfiles/.agents/skills", mode = "symlink-each", exclude = ["**/.DS_Store"] }
 "~/.claude/settings.json/base" = { source = "~/.dotfiles/user/common/.claude/base.json", merge = true }
 "~/.codex/config.toml/base" = { source = "~/.dotfiles/user/common/.codex/base.toml", merge = true }
 "~/.codex/AGENTS.md" = { source = "~/.dotfiles/user/common/.codex/AGENTS.md" }
@@ -80,9 +80,9 @@ git --version | awk '{ split($3, v, "."); exit !(v[1] > 2 || (v[1] == 2 && v[2] 
 hint = "Run `mise bootstrap` and open a new shell."
 
 [doctor.checks.bootstrap]
-description = "Bootstrap is complete"
+description = "Bootstrap is complete and managed files match the checkout"
 run = "mise bootstrap status --missing"
-hint = "Run `mise run dotfiles:apply`."
+hint = "Inspect `mise x -- mise bootstrap status` and `mise dot diff` before running `mise run dotfiles:apply`."
 timeout = "60s"
 
 [doctor.checks.signing]
@@ -126,18 +126,6 @@ codex app-server daemon version | jq -e '.status != "running" or .cliVersion == 
 '''
 hint = "Restart the Codex app, or reconnect the VM in it, to load the upgraded CLI."
 
-[doctor.checks.opencode-versions]
-description = "OpenCode desktop and CLI are on the same minor version"
-os = "macos"
-run = '''
-plist=/Applications/OpenCode.app/Contents/Info.plist
-[ -f "$plist" ] || exit 0
-desktop="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$plist")"
-cli="$(opencode --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)"
-[ -n "$cli" ] && [ "${cli%.*}" = "${desktop%.*}" ]
-'''
-hint = "Compare `opencode --version` with OpenCode.app. CLI behind: `mise -C ~ upgrade npm:@opencode/cli`. Desktop behind: update it from the app or `brew upgrade --cask --greedy opencode-desktop`."
-
 [tasks."dotfiles:apply"]
 description = "Apply this checkout to the machine without pulling"
 run = "mise bootstrap --locked --skip repos --yes"
@@ -147,5 +135,5 @@ description = "Fast-forward ~/.dotfiles from origin/main, then apply"
 run = "mise bootstrap --locked --yes"
 
 [tasks."dotfiles:check"]
-description = "Validate config, links, locks, hooks and shell startup; scan for secrets"
+description = "Validate the checkout, test shell startup and scan for secrets"
 file = "tasks/check"

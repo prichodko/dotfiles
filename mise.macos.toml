@@ -1,5 +1,10 @@
 [env]
-_.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
+_.path = [
+  "/opt/homebrew/bin",
+  "/opt/homebrew/sbin",
+  # mise needs Ruby 3+ to inspect third-party casks such as amp@beta.
+  "/opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin",
+]
 
 [bootstrap.packages]
 "brew:btop" = {}
