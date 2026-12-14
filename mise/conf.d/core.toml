@@ -10,6 +10,7 @@ bun = "latest"
 "aqua:anthropics/claude-code" = "latest"
 "aqua:cloudflare/cloudflared" = "latest"
 "aqua:openai/codex" = "latest"
+"github:depot/cli" = "latest"
 "aqua:eza-community/eza" = { version = "v0.23.5", os = ["linux"] }
 "aqua:sharkdp/fd" = "latest"
 "github:entireio/cli" = { version = "latest", prerelease = true, filter_bins = ["entire", "git-remote-entire"] }
