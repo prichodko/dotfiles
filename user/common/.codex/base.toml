@@ -1,7 +1,4 @@
-model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
 approvals_reviewer = "user"
-plan_mode_reasoning_effort = "high"
 personality = "pragmatic"
 sandbox_mode = "workspace-write"
 

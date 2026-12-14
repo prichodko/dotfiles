@@ -66,7 +66,7 @@ exclude = [
 "~/.config/hk/config.pkl" = { source = "~/.dotfiles/user/common/.config/hk/config.pkl" }
 "~/.config/mise" = { source = "~/.dotfiles/mise" }
 "~/.config/opencode/AGENTS.md" = { source = "~/.dotfiles/.agents/AGENTS.md" }
-"~/.config/opencode/opencode.jsonc" = { source = "~/.dotfiles/user/common/.config/opencode/opencode.jsonc" }
+"~/.config/opencode/opencode.jsonc/base" = { source = "~/.dotfiles/user/common/.config/opencode/opencode.jsonc", merge = true }
 "~/.config/shell/bash.sh" = { source = "~/.dotfiles/user/common/.config/shell/bash.sh" }
 "~/.config/shell/common.sh" = { source = "~/.dotfiles/user/common/.config/shell/common.sh" }
 "~/.config/shell/zsh.sh" = { source = "~/.dotfiles/user/common/.config/shell/zsh.sh" }
@@ -77,12 +77,12 @@ run = '''
 case "$(command -v git)" in /opt/homebrew/*|/home/linuxbrew/*) ;; *) exit 1 ;; esac
 git --version | awk '{ split($3, v, "."); exit !(v[1] > 2 || (v[1] == 2 && v[2] >= 54)) }'
 '''
-hint = "Run `mise bootstrap` and open a new shell."
+hint = "Run `mise bootstrap --locked --skip repos` and open a new shell."
 
 [doctor.checks.bootstrap]
 description = "Bootstrap is complete and managed files match the checkout"
 run = "mise bootstrap status --missing"
-hint = "Inspect `mise x -- mise bootstrap status` and `mise dot diff` before running `mise run dotfiles:apply`."
+hint = "Inspect `mise x -- mise bootstrap status` and `mise dot diff` before running `mise bootstrap --locked --skip repos`."
 timeout = "60s"
 
 [doctor.checks.signing]
@@ -125,14 +125,6 @@ socket="${CODEX_HOME:-$HOME/.codex}/app-server-control/app-server-control.sock"
 codex app-server daemon version | jq -e '.status != "running" or .cliVersion == .appServerVersion' >/dev/null
 '''
 hint = "Restart the Codex app, or reconnect the VM in it, to load the upgraded CLI."
-
-[tasks."dotfiles:apply"]
-description = "Apply this checkout to the machine without pulling"
-run = "mise bootstrap --locked --skip repos --yes"
-
-[tasks."dotfiles:pull"]
-description = "Fast-forward ~/.dotfiles from origin/main, then apply"
-run = "mise bootstrap --locked --yes"
 
 [tasks."dotfiles:check"]
 description = "Validate the checkout, test shell startup and scan for secrets"

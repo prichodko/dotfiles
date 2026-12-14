@@ -18,16 +18,13 @@ i() {
     bun install
   elif [[ -f pnpm-lock.yaml ]]; then
     pnpm install
-  elif [[ -f yarn.lock ]]; then
-    yarn install
-  elif [[ -f package.json ]]; then
+  elif [[ -f package.json && ! -f yarn.lock ]]; then
     npm install
   else
-    echo "No package.json found"
+    echo "No Bun, pnpm or npm project found" >&2
     return 1
   fi
 }
-alias y='yarn'
 alias p='pnpm'
 alias b='bun'
 alias bi='bun install'

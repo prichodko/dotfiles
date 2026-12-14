@@ -40,14 +40,6 @@
 	wip = !git add --all && git commit -m 'WIP'
 	prune-gone = "!git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | while read -r branch tracking; do if [ \"$tracking\" = '[gone]' ]; then git branch -d -- \"$branch\" || exit; fi; done"
 	pf = push --force-with-lease
-[merge]
-	tool = vscode
-[diff]
-	tool = vscode
-[difftool "vscode"]
-	cmd = code --wait --diff \"$LOCAL\" \"$REMOTE\"
-[mergetool "vscode"]
-	cmd = code --wait --merge \"$LOCAL\" \"$REMOTE\" \"$BASE\" \"$MERGED\"
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
