@@ -1,6 +1,18 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "github-copilot/claude-opus-4-6",
+  "model": "claude-agent/opus",
   "autoupdate": false,
-  "default_agent": "plan"
+  "plugins": ["/Users/pavel/Projects/opencode-threads"],
+  "providers": {
+    "claude-agent": {
+      "models": {
+        // Root `model` can't carry a variant, so set the default effort on the model itself.
+        // Picking a variant (low … max) in a session still overrides this.
+        "opus": { "settings": { "effort": "high" } }
+      }
+    }
+  },
+  "agents": {
+    "plan": { "disabled": true }
+  }
 }

@@ -12,6 +12,10 @@ _.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
 "brew:trash" = {}
 "brew-cask:1password" = { adopt = true }
 "brew-cask:1password-cli" = { adopt = true }
+"brew-cask:ampcode/tap/amp@beta" = { adopt = true }
+"brew-cask:anomaly-hex" = { adopt = true }
+"brew-cask:antigravity" = { adopt = true }
+"brew-cask:antigravity-cli" = { adopt = true }
 "brew-cask:chatgpt" = { adopt = true }
 "brew-cask:claude" = { adopt = true }
 "brew-cask:cleanshot" = { adopt = true }
@@ -21,6 +25,7 @@ _.path = ["/opt/homebrew/bin", "/opt/homebrew/sbin"]
 "brew-cask:ghostty" = { adopt = true }
 "brew-cask:google-chrome" = { adopt = true }
 "brew-cask:google-chrome@canary" = { adopt = true }
+"brew-cask:helium-browser" = { adopt = true }
 "brew-cask:hyperkey" = { adopt = true }
 "brew-cask:incident-io" = { adopt = true }
 "brew-cask:linear" = { adopt = true }

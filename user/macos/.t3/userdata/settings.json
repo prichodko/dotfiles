@@ -14,5 +14,18 @@
     }
   },
   "projectSettingsFolded": true,
-  "branchNamePrefix": "prichodko"
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
+  "idleCompaction": "onReturn",
+  "branchNamePrefix": "prichodko",
+  "providerInstances": {
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "enabled": true,
+      "config": {
+        "authMethod": "oauth-business"
+      }
+    }
+  }
 }
