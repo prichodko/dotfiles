@@ -118,13 +118,20 @@ run = "claude auth status"
 hint = "claude auth login"
 
 [doctor.checks.codex-app-server]
-description = "A running Codex app-server matches the installed Codex CLI"
+description = "The running Codex daemon matches its managed package and has a live updater"
 run = '''
-socket="${CODEX_HOME:-$HOME/.codex}/app-server-control/app-server-control.sock"
-[ -S "$socket" ] || exit 0
-codex app-server daemon version | jq -e '.status != "running" or .cliVersion == .appServerVersion' >/dev/null
+home="${CODEX_HOME:-$HOME/.codex}"
+[ -S "$home/app-server-control/app-server-control.sock" ] || exit 0
+backend=$(codex app-server daemon version | jq -er '
+  if .status != "running" then "stopped"
+  elif .managedCodexVersion and .managedCodexVersion == .appServerVersion then .backend
+  else false end
+') || exit 1
+[ "$backend" = pid ] || exit 0
+pid=$(jq -er '.pid | select(type == "number" and . > 0)' "$home/app-server-daemon/daemon-updater.pid") || exit 1
+ps -ww -p "$pid" -o args= | grep -q 'app-server daemon pid-update-loop'
 '''
-hint = "Restart the Codex app, or reconnect the VM in it, to load the upgraded CLI."
+hint = "Inspect `codex app-server daemon version`. When idle, run `codex app-server daemon update` to restore stable updates."
 
 [tasks."dotfiles:check"]
 description = "Validate the checkout, test shell startup and scan for secrets"
